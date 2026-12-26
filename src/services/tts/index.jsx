@@ -1,3 +1,4 @@
-import * as _lingva_tts from './lingva';
+// ?? TTS ???Edge ???? Key?
+import * as _edge_tts from './edge_tts';
 
-export const lingva_tts = _lingva_tts;
+export const edge_tts = _edge_tts;

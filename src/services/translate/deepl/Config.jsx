@@ -77,7 +77,7 @@ export function Config(props) {
                         onPress={() => {
                             const url =
                                 deeplConfig.type === 'api'
-                                    ? 'https://pot-app.com/docs/api/translate/deepl.html'
+                                    ? 'https://github.com/pot-app/pot-docs/blob/main/vitepress/docs/api/translate/deepl.md'
                                     : 'https://github.com/OwO-Network/DeepLX';
                             open(url);
                         }}

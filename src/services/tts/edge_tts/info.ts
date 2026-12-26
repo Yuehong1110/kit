@@ -1,0 +1,38 @@
+export const info = {
+    name: 'edge_tts',
+    icon: 'logo/tts.svg',
+};
+
+// ?? -> Edge ????
+export enum Language {
+    zh_cn = 'zh-CN-XiaoxiaoNeural',
+    zh_tw = 'zh-TW-HsiaoChenNeural',
+    yue = 'zh-HK-HiuGaaiNeural',
+    en = 'en-US-AriaNeural',
+    ja = 'ja-JP-NanamiNeural',
+    ko = 'ko-KR-SunHiNeural',
+    fr = 'fr-FR-DeniseNeural',
+    es = 'es-ES-ElviraNeural',
+    ru = 'ru-RU-SvetlanaNeural',
+    de = 'de-DE-KatjaNeural',
+    it = 'it-IT-ElsaNeural',
+    tr = 'tr-TR-EmelNeural',
+    pt_pt = 'pt-PT-RaquelNeural',
+    pt_br = 'pt-BR-FranciscaNeural',
+    vi = 'vi-VN-HoaiMyNeural',
+    id = 'id-ID-GadisNeural',
+    th = 'th-TH-PremwadeeNeural',
+    ms = 'ms-MY-YasminNeural',
+    ar = 'ar-EG-SalmaNeural',
+    hi = 'hi-IN-SwaraNeural',
+    uk = 'uk-UA-PolinaNeural',
+    nb_no = 'nb-NO-PernilleNeural',
+    nn_no = 'nb-NO-PernilleNeural',
+    sv = 'sv-SE-SofieNeural',
+    pl = 'pl-PL-ZofiaNeural',
+    nl = 'nl-NL-ColetteNeural',
+    fa = 'fa-IR-DilaraNeural',
+    km = 'km-KH-SreymomNeural',
+    mn_cy = 'mn-MN-YesuiNeural',
+    he = 'he-IL-HilaNeural',
+}

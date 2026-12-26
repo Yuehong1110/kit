@@ -436,6 +436,10 @@
                 "lingva_tts": {
                     "title": "Lingva",
                     "request_path": "Request Path"
+                },
+                "edge_tts": {
+                    "title": "Edge TTS",
+                    "desc": "Free online TTS via Microsoft Edge read-aloud (Chinese, English, Japanese, Korean, etc.)"
                 }
             },
             "collection": {

@@ -74,7 +74,7 @@ export function Config(props) {
                     <h3 className='my-auto'>{t('services.help')}</h3>
                     <Button
                         onPress={() => {
-                            open('https://pot-app.com/docs/api/recognize/tencent_img.html');
+                            open('https://github.com/pot-app/pot-docs/blob/main/vitepress/docs/api/recognize/tencent_img.md');
                         }}
                     >
                         {t('services.help')}

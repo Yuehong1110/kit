@@ -3,6 +3,8 @@
 
 mod backup;
 mod clipboard;
+mod edge_drm;
+mod edge_tts_backend;
 mod cmd;
 mod config;
 mod error;
@@ -12,7 +14,6 @@ mod screenshot;
 mod server;
 mod system_ocr;
 mod tray;
-mod updater;
 mod window;
 
 use backup::*;
@@ -31,9 +32,9 @@ use tauri::api::notification::Notification;
 use tauri::Manager;
 use tauri_plugin_log::LogTarget;
 use tray::*;
-use updater::check_update;
 use window::config_window;
 use window::updater_window;
+use edge_tts_backend::edge_tts;
 
 // Global AppHandle
 pub static APP: OnceCell<tauri::AppHandle> = OnceCell::new();
@@ -107,8 +108,7 @@ fn main() {
                 }
                 None => {}
             }
-            // Check Update
-            check_update(app.handle());
+            // ????????????????????
             if let Some(engine) = get("translate_detect_engine") {
                 if engine.as_str().unwrap() == "local" {
                     init_lang_detect();
@@ -147,7 +147,8 @@ fn main() {
             local,
             install_plugin,
             font_list,
-            aliyun
+            aliyun,
+            edge_tts
         ])
         .on_system_tray_event(tray_event_handler)
         .build(tauri::generate_context!())

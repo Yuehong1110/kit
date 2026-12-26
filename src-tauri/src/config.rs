@@ -72,32 +72,50 @@ pub fn check_service_available() -> Result<(), Error> {
         "alibaba",
         "baidu",
         "baidu_field",
-        "bing",
-        "bing_dict",
         "caiyun",
         "cambridge_dict",
         "chatglm",
         "deepl",
-        "ecdict",
-        "lingva",
         "geminipro",
         "niutrans",
         "ollama",
         "openai",
         "google",
         "tencent",
-        "transmart",
         "volcengine",
-        "yandex",
         "youdao",
     ];
-    let builtin_tts_list: Vec<&str> = vec!["lingva_tts"];
+    let builtin_tts_list: Vec<&str> = vec!["edge_tts"];
     let builtin_collection_list: Vec<&str> = vec!["anki", "eudic"];
 
     let plugin_recognize_list: Vec<String> = get_plugin_list("recognize").unwrap_or_default();
     let plugin_translate_list: Vec<String> = get_plugin_list("translate").unwrap_or_default();
     let plugin_tts_list: Vec<String> = get_plugin_list("tts").unwrap_or_default();
     let plugin_collection_list: Vec<String> = get_plugin_list("collection").unwrap_or_default();
+
+    // 已失效的语种检测引擎（bing / yandex）自动切换到本地离线检测
+    if let Some(engine) = get("translate_detect_engine") {
+        if let Some(s) = engine.as_str() {
+            if s == "bing" || s == "yandex" {
+                set("translate_detect_engine", "local");
+            }
+        }
+    }
+
+    // 旧版默认 TTS（lingva_tts）已失效，自动迁移到内置百度朗读
+    if let Some(tts_service_list) = get("tts_service_list") {
+        if let Ok(list) = serde_json::from_value::<Vec<String>>(tts_service_list) {
+            if list.iter().any(|x| x == "lingva_tts") {
+                let mut new_list: Vec<String> =
+                    list.into_iter().filter(|x| x != "lingva_tts").collect();
+                if !new_list.iter().any(|x| x == "edge_tts") {
+                    new_list.insert(0, "edge_tts".to_string());
+                }
+                set("tts_service_list", new_list);
+            }
+        }
+    }
+
     if let Some(recognize_service_list) = get("recognize_service_list") {
         let recognize_service_list: Vec<String> = serde_json::from_value(recognize_service_list)?;
         check_available(

@@ -42,9 +42,9 @@ export default function Config() {
                 <div className='p-[5px]'>
                     <div data-tauri-drag-region='true'>
                         <img
-                            alt='pot logo'
-                            src='icon.svg'
-                            className='h-[60px] w-[60px] m-auto mb-[30px]'
+                            alt='kit logo'
+                            src='icon.png'
+                            className='h-[100px] w-[100px] m-auto mb-[20px]'
                             draggable={false}
                         />
                     </div>

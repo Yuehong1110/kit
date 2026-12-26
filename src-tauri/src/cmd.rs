@@ -127,6 +127,41 @@ pub fn unset_proxy() -> Result<bool, ()> {
     Ok(true)
 }
 
+/// 当用户没有手动开启代理时，尝试探测本机常见代理端口并自动用于网络请求。
+/// 可以通过配置项 auto_proxy=false 关闭。
+pub fn auto_detect_proxy() {
+    if get("proxy_enable")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false)
+    {
+        return;
+    }
+    if get("auto_proxy").and_then(|v| v.as_bool()) == Some(false) {
+        return;
+    }
+    if std::env::var("https_proxy").is_ok() || std::env::var("HTTPS_PROXY").is_ok() {
+        return;
+    }
+    for port in [7897u16, 7890, 7891, 10809, 10808, 1080] {
+        let addr = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+        if std::net::TcpStream::connect_timeout(&addr, std::time::Duration::from_millis(80)).is_ok()
+        {
+            let proxy = format!("http://127.0.0.1:{}", port);
+            std::env::set_var("http_proxy", &proxy);
+            std::env::set_var("https_proxy", &proxy);
+            std::env::set_var("all_proxy", &proxy);
+            if let Some(no_proxy) = get("no_proxy").and_then(|v| v.as_str().map(|s| s.to_string()))
+            {
+                if !no_proxy.is_empty() {
+                    std::env::set_var("no_proxy", &no_proxy);
+                }
+            }
+            info!("Auto detected local proxy: {}", proxy);
+            return;
+        }
+    }
+}
+
 #[tauri::command]
 pub fn install_plugin(path_list: Vec<String>) -> Result<i32, Error> {
     let mut success_count = 0;

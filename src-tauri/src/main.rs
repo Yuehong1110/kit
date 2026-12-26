@@ -33,7 +33,6 @@ use tauri::Manager;
 use tauri_plugin_log::LogTarget;
 use tray::*;
 use window::config_window;
-use window::updater_window;
 use edge_tts_backend::edge_tts;
 
 // Global AppHandle
@@ -100,19 +99,17 @@ fn main() {
                     .show()
                     .unwrap(),
             }
-            match get("proxy_enable") {
-                Some(v) => {
-                    if v.as_bool().unwrap() && get("proxy_host").map_or(false, |host| !host.as_str().unwrap().is_empty()) {
-                        let _ = set_proxy();
-                    }
+            let mut proxy_enabled = false;
+            if let Some(v) = get("proxy_enable") {
+                if v.as_bool().unwrap_or(false)
+                    && get("proxy_host")
+                        .map_or(false, |host| !host.as_str().unwrap_or("").is_empty())
+                {
+                    proxy_enabled = set_proxy().unwrap_or(false);
                 }
-                None => {}
             }
-            // ????????????????????
-            if let Some(engine) = get("translate_detect_engine") {
-                if engine.as_str().unwrap() == "local" {
-                    init_lang_detect();
-                }
+            if !proxy_enabled {
+                auto_detect_proxy();
             }
             let clipboard_monitor = match get("clipboard_monitor") {
                 Some(v) => v.as_bool().unwrap(),
@@ -140,14 +137,12 @@ fn main() {
             open_devtools,
             register_shortcut_by_frontend,
             update_tray,
-            updater_window,
             screenshot,
             lang_detect,
             webdav,
             local,
             install_plugin,
             font_list,
-            aliyun,
             edge_tts
         ])
         .on_system_tray_event(tray_event_handler)

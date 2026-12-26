@@ -1,27 +1,27 @@
 import { appWindow } from '@tauri-apps/api/window';
 import { BrowserRouter } from 'react-router-dom';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { warn } from 'tauri-plugin-log-api';
-import React, { useEffect } from 'react';
 import { useTheme } from 'next-themes';
 
 import { invoke } from '@tauri-apps/api/tauri';
-import Screenshot from './window/Screenshot';
-import Translate from './window/Translate';
-import Recognize from './window/Recognize';
-import Updater from './window/Updater';
 import { store } from './utils/store';
-import Config from './window/Config';
 import { useConfig } from './hooks';
 import './style.css';
 import './i18n';
+
+// Load only the code needed by the current window to reduce startup cost
+const Translate = lazy(() => import('./window/Translate'));
+const Screenshot = lazy(() => import('./window/Screenshot'));
+const Recognize = lazy(() => import('./window/Recognize'));
+const Config = lazy(() => import('./window/Config'));
 
 const windowMap = {
     translate: <Translate />,
     screenshot: <Screenshot />,
     recognize: <Recognize />,
     config: <Config />,
-    updater: <Updater />,
 };
 
 export default function App() {
@@ -113,5 +113,9 @@ export default function App() {
         }
     }, [appFont, appFallbackFont, appFontSize]);
 
-    return <BrowserRouter>{windowMap[appWindow.label]}</BrowserRouter>;
+    return (
+        <BrowserRouter>
+            <Suspense fallback={null}>{windowMap[appWindow.label]}</Suspense>
+        </BrowserRouter>
+    );
 }

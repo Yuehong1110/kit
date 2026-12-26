@@ -1,10 +1,8 @@
-use std::fs;
 
 use crate::config::get;
 use crate::config::set;
 use crate::StringWrapper;
 use crate::APP;
-use dirs::cache_dir;
 use log::{info, warn};
 use tauri::Manager;
 use tauri::Monitor;
@@ -398,14 +396,4 @@ pub fn ocr_translate() {
             window_.unlisten(event.id())
         });
     }
-}
-
-#[tauri::command(async)]
-pub fn updater_window() {
-    let (window, _exists) = build_window("updater", "Updater");
-    window
-        .set_min_size(Some(tauri::LogicalSize::new(600, 400)))
-        .unwrap();
-    window.set_size(tauri::LogicalSize::new(600, 400)).unwrap();
-    window.center().unwrap();
 }

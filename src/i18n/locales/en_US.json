@@ -357,6 +357,17 @@
                 "caiyun": {
                     "title": "Caiyun",
                     "token": "Token"
+                },
+                "ai_polish": {
+                    "title": "AI Text Polish",
+                    "provider": "AI Provider",
+                    "api_key": "API Key",
+                    "model": "Model",
+                    "endpoint": "API Endpoint",
+                    "instruction": "Extra polishing instructions (optional)",
+                    "instruction_placeholder": "e.g. more formal, more concise, keep technical terms...",
+                    "tip": "Note: this service polishes the input text without translating it or changing its language, using your own API key. Select this service in the translate window and enter your text.",
+                    "no_key_required": "Local service, no API key needed"
                 }
             },
             "recognize": {

@@ -1,3 +1,4 @@
+import * as _ai_polish from './ai_polish';
 import * as _deepl from './deepl';
 import * as _openai from './openai';
 import * as _google from './google';
@@ -14,6 +15,7 @@ import * as _chatglm from './chatglm';
 import * as _geminipro from './geminipro';
 import * as _ollama from './ollama';
 
+export const ai_polish = _ai_polish;
 export const deepl = _deepl;
 export const openai = _openai;
 export const google = _google;

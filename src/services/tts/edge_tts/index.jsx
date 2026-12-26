@@ -9,10 +9,10 @@ function base64ToUint8Array(base64) {
     return bytes;
 }
 
-// ?? Rust ???? Edge ?????edge-tts ????? MP3??? API Key?
+// 使用 Rust 后端通过 Edge 朗读服务（edge-tts 协议）合成 MP3，无需 API Key。
 export async function tts(text, voice, _options = {}) {
     if (!text || !text.trim()) {
-        throw '?????????';
+        throw '文本为空，无法朗读';
     }
     const base64 = await invoke('edge_tts', {
         text: text.trim(),

@@ -10,10 +10,13 @@
 
 - 清理了已停服或失效的翻译/词典/朗读服务
 - 内置了免 API Key 的 **Edge 朗读（TTS）**
+- 新增 **AI 文本润色**：支持 OpenAI、Claude、Gemini、DeepSeek、通义千问、智谱 GLM、Kimi、OpenRouter、Ollama 与自定义接口，使用你自己的 API Key
+- 前端按窗口懒加载、语种检测模型裁剪、本地代理自动探测，exe 体积约 35.5 MB
+- GitHub Actions 自动构建测试与 Release 发布
 - 禁用了依赖原作者的更新检查与失效链接
 - 更换了名称、图标与设置页界面
 
-> 版本：`3.0.7-kit.1`　|　许可证：GPL-3.0　|　平台：Windows x64（源码保留跨平台结构）
+> 版本：`3.0.7-kit.2`　|　许可证：GPL-3.0　|　平台：Windows x64（源码保留跨平台结构）
 
 ## 文档
 
@@ -26,6 +29,7 @@
 - 翻译：内置 Google、Cambridge、DeepL、百度、阿里、腾讯云、OpenAI、Gemini、ChatGLM、Ollama 等服务；支持 `.potext` 插件（如火山翻译免 Key 插件、ECDICT 离线词典插件）
 - OCR：Windows 系统 OCR、Tesseract，以及 Rapid OCR 等插件
 - TTS：内置 `edge_tts`（免 Key，支持中/英/日/韩等多语言）
+- AI 润色：内置 `ai_polish` 服务，自定义 API Key 与模型，支持多家主流 AI 提供商
 - 生词本：Anki、欧陆词典
 - 备份：本地、WebDAV
 

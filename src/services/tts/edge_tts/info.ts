@@ -3,7 +3,7 @@ export const info = {
     icon: 'logo/tts.svg',
 };
 
-// ?? -> Edge ????
+// 语言 -> Edge 朗读声音
 export enum Language {
     zh_cn = 'zh-CN-XiaoxiaoNeural',
     zh_tw = 'zh-TW-HsiaoChenNeural',

@@ -1,7 +1,7 @@
 # kit 相对原版 Pot 的全部改动
 
 本文档记录 **kit**（个人自维护版）基于 [pot-app/pot-desktop](https://github.com/pot-app/pot-desktop) 所做的全部修改。
-上游仓库已归档，最后一个版本为 `3.0.7`（2025-05），本项目基于其 `master` 分支提交 `594d32e` 修改，当前版本 `3.0.7-kit.10`。
+上游仓库已归档，最后一个版本为 `3.0.7`（2025-05），本项目基于其 `master` 分支提交 `594d32e` 修改，当前版本 `3.0.7-kit.11`。
 
 - 许可证：**GPL-3.0**（沿用上游，见 `LICENSE`）
 - 应用标识（bundle identifier）：仍为 `com.pot-app.desktop`，兼容已有配置、历史记录和本地插件
@@ -14,7 +14,7 @@
 | 项目 | 原版 | kit |
 |---|---|---|
 | 应用名 / 可执行文件 | Pot / `pot.exe` | kit / `kit.exe` |
-| 版本号 | `3.0.7` | `3.0.7-kit.10` |
+| 版本号 | `3.0.7` | `3.0.7-kit.11` |
 | 窗口标题（`index.html`、`daemon.html`） | Pot | kit |
 | 托盘悬停提示 | `pot {version}` | `kit {version}` |
 | 图标 | 原版渐变「文/A」图标 | 白猫拿着「A⇄文」气泡的新图标（`.ico` / `.icns` / PNG / StoreLogo） |
@@ -89,6 +89,7 @@ Copy-Item src-tauri/icons/icon.png public/icon.png
   - 自定义（任意 OpenAI 兼容接口）
 - 两种请求协议：OpenAI Chat Completions、Google Gemini generateContent。已移除 Anthropic Claude 提供商及协议代码。
 - 请求体不发送 `temperature` 参数，交给你所选模型/服务端的默认值（Kimi Code 等线路的服务端会锁定温度，传自定义值会报错；其余提供商使用官方默认也更稳妥）。
+- 默认地址与模型按 2026-12-27 官方文档核对更新：火山方舟 `doubao-seed-1-6-251015`、百度千帆 `ernie-5.1`（旧 `ernie-4.0-turbo-8k` 已退役）、腾讯 TokenHub `https://tokenhub.tencentmaas.com/v1/chat/completions` + `hy4-flash`、Google `gemini-3.5-flash-lite`、智谱 `glm-4.7-flash`、Kimi 开放平台 `kimi-k3`、Kimi Code `kimi-for-coding`；Gemini 返回会过滤 `thought` 思考片段，OpenAI 兼容响应兼容 content 为数组的形式。界面与文档仍可自行修改模型名。
 - 可填写「附加润色要求」（例如：更正式、更简洁、保留专业术语）；默认 Prompt 要求保持原语言、只输出润色后的文本。
 - 自动清理部分模型返回的 markdown 代码块包裹；错误信息截断显示 HTTP 状态与返回内容。
 - 新增图标 `public/logo/ai_polish.svg`、中英文界面文案、`config.rs` 内置白名单注册。
@@ -150,7 +151,7 @@ translate_detect_engine = local
 ## 6. 构建与依赖改动
 
 - `src-tauri/tauri.conf.json`：`beforeDevCommand` / `beforeBuildCommand` 由 `pnpm` 改为 `npm run`，Windows 未全局安装 pnpm 也能构建。
-- `package.json`：`name = "kit"`，`version = "3.0.7-kit.10"`，移除 `updater` / `updater:fixRuntime` 脚本。
+- `package.json`：`name = "kit"`，`version = "3.0.7-kit.11"`，移除 `updater` / `updater:fixRuntime` 脚本。
 - `src-tauri/Cargo.toml`：
   - `name = "kit"`，`version = "3.0.7"`，更新 description
   - 移除 `tauri` 的 `updater` feature

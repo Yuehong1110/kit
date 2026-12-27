@@ -43,6 +43,19 @@ function normalizeOpenAIEndpoint(endpoint) {
     return path + query;
 }
 
+function extractOpenAIContent(message) {
+    const content = message?.content;
+    if (typeof content === 'string') {
+        return content;
+    }
+    if (Array.isArray(content)) {
+        return content
+            .map((part) => (typeof part === 'string' ? part : part?.text ?? ''))
+            .join('');
+    }
+    return '';
+}
+
 async function requestOpenAI(endpoint, apiKey, model, system, text) {
     const url = normalizeOpenAIEndpoint(endpoint);
     const headers = { 'Content-Type': 'application/json' };
@@ -64,7 +77,7 @@ async function requestOpenAI(endpoint, apiKey, model, system, text) {
     if (!res.ok) {
         throw httpError(res);
     }
-    const content = res.data?.choices?.[0]?.message?.content;
+    const content = extractOpenAIContent(res.data?.choices?.[0]?.message);
     if (!content) {
         throw JSON.stringify(res.data);
     }
@@ -96,7 +109,11 @@ async function requestGemini(endpoint, apiKey, model, system, text) {
     if (!Array.isArray(parts)) {
         throw JSON.stringify(res.data);
     }
-    return parts.map((p) => p?.text ?? '').join('');
+    // Gemini 思考模型会返回 thought=true 的思考片段，只取正式回答
+    return parts
+        .filter((p) => p && p.thought !== true && typeof p.text === 'string')
+        .map((p) => p.text)
+        .join('');
 }
 
 export async function translate(text, _from, _to, options) {

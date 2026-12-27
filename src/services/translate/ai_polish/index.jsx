@@ -33,12 +33,23 @@ function httpError(res) {
     return `Http Request Error\nHttp Status: ${res.status}\n${detail}`;
 }
 
+// 兼容用户只填 Base URL（如 https://api.moonshot.cn/v1 或 https://api.kimi.com/coding/v1）与完整 Chat Completions 地址两种情况
+function normalizeOpenAIEndpoint(endpoint) {
+    const trimmed = endpoint.trim();
+    const q = trimmed.indexOf('?');
+    const base = (q === -1 ? trimmed : trimmed.slice(0, q)).replace(/\/+$/, '');
+    const query = q === -1 ? '' : trimmed.slice(q);
+    const path = /\/chat\/completions$/i.test(base) ? base : `${base}/chat/completions`;
+    return path + query;
+}
+
 async function requestOpenAI(endpoint, apiKey, model, system, text) {
+    const url = normalizeOpenAIEndpoint(endpoint);
     const headers = { 'Content-Type': 'application/json' };
     if (apiKey) {
         headers['Authorization'] = `Bearer ${apiKey}`;
     }
-    const res = await fetch(endpoint, {
+    const res = await fetch(url, {
         method: 'POST',
         headers,
         body: Body.json({

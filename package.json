@@ -1,7 +1,7 @@
 {
     "name": "kit",
     "private": true,
-    "version": "3.0.7-kit.3",
+    "version": "3.0.7-kit.4",
     "type": "module",
     "scripts": {
         "dev": "vite",

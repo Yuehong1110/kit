@@ -10,13 +10,13 @@
 
 - 清理了已停服或失效的翻译/词典/朗读服务
 - 内置了免 API Key 的 **Edge 朗读（TTS）**
-- 新增 **AI 文本润色**：支持 OpenAI、Claude、Gemini、DeepSeek、通义千问、智谱 GLM、Kimi、OpenRouter、Ollama 与自定义接口，使用你自己的 API Key
+- 新增 **AI 文本润色**：支持 OpenAI、火山引擎（豆包）、百度文心、腾讯混元、讯飞星火、DeepSeek、Gemini、通义千问、智谱 GLM、Kimi、OpenRouter、Ollama 与自定义接口，使用你自己的 API Key
 - 前端按窗口懒加载、语种检测模型裁剪、本地代理自动探测，exe 体积约 35.5 MB
 - GitHub Actions 自动构建测试与 Release 发布
 - 禁用了依赖原作者的更新检查与失效链接
 - 更换了名称、图标与设置页界面
 
-> 版本：`3.0.7-kit.3`　|　许可证：GPL-3.0　|　平台：Windows x64（源码保留跨平台结构）
+> 版本：`3.0.7-kit.4`　|　许可证：GPL-3.0　|　平台：Windows x64（源码保留跨平台结构）
 
 ## 文档
 

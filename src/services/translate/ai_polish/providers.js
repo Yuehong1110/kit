@@ -1,5 +1,5 @@
 // AI 文本润色：主流提供商的预设配置
-// protocol: openai / anthropic / gemini
+// protocol: openai / gemini
 export const PROVIDERS = {
     openai: {
         label: 'OpenAI',
@@ -8,18 +8,39 @@ export const PROVIDERS = {
         model: 'gpt-4o-mini',
         needsKey: true,
     },
+    volcengine: {
+        label: '????????',
+        protocol: 'openai',
+        endpoint: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions',
+        model: 'doubao-seed-1-6-250615',
+        needsKey: true,
+    },
+    baidu: {
+        label: '????????',
+        protocol: 'openai',
+        endpoint: 'https://qianfan.baidubce.com/v2/chat/completions',
+        model: 'ernie-4.0-turbo-8k',
+        needsKey: true,
+    },
+    tencent: {
+        label: '????',
+        protocol: 'openai',
+        endpoint: 'https://api.hunyuan.cloud.tencent.com/v1/chat/completions',
+        model: 'hy4-flash',
+        needsKey: true,
+    },
+    spark: {
+        label: '????',
+        protocol: 'openai',
+        endpoint: 'https://spark-api-open.xf-yun.com/v1/chat/completions',
+        model: '4.0Ultra',
+        needsKey: true,
+    },
     deepseek: {
         label: 'DeepSeek',
         protocol: 'openai',
         endpoint: 'https://api.deepseek.com/chat/completions',
         model: 'deepseek-chat',
-        needsKey: true,
-    },
-    anthropic: {
-        label: 'Anthropic Claude',
-        protocol: 'anthropic',
-        endpoint: 'https://api.anthropic.com/v1/messages',
-        model: 'claude-3-5-haiku-latest',
         needsKey: true,
     },
     gemini: {

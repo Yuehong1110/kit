@@ -61,35 +61,6 @@ async function requestOpenAI(endpoint, apiKey, model, system, text) {
     return content;
 }
 
-async function requestAnthropic(endpoint, apiKey, model, system, text) {
-    const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': apiKey,
-            'anthropic-version': '2023-06-01',
-        },
-        body: Body.json({
-            model,
-            max_tokens: 2048,
-            temperature: 0.3,
-            system,
-            messages: [{ role: 'user', content: text }],
-        }),
-    });
-    if (!res.ok) {
-        throw httpError(res);
-    }
-    const blocks = res.data?.content;
-    if (!Array.isArray(blocks)) {
-        throw JSON.stringify(res.data);
-    }
-    return blocks
-        .filter((b) => b?.type === 'text')
-        .map((b) => b.text)
-        .join('');
-}
-
 async function requestGemini(endpoint, apiKey, model, system, text) {
     let base = endpoint.replace(/\/+$/, '');
     let url;
@@ -145,9 +116,7 @@ export async function translate(text, _from, _to, options) {
 
     const system = buildSystemPrompt(config.instruction);
     let raw;
-    if (preset.protocol === 'anthropic') {
-        raw = await requestAnthropic(endpoint, apiKey, model, system, text);
-    } else if (preset.protocol === 'gemini') {
+    if (preset.protocol === 'gemini') {
         raw = await requestGemini(endpoint, apiKey, model, system, text);
     } else {
         raw = await requestOpenAI(endpoint, apiKey, model, system, text);

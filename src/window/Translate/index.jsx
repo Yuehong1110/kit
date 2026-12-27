@@ -167,7 +167,7 @@ export default function Translate() {
             if (await exists(`plugins/${serviceType}`, { dir: BaseDirectory.AppConfig })) {
                 const plugins = await readDir(`plugins/${serviceType}`, { dir: BaseDirectory.AppConfig });
                 for (const plugin of plugins) {
-                    const infoStr = await readTextFile(`plugins/${serviceType}/${plugin.name}/info.json`, {
+                    const infoStr = await readTextFile(`plugins/${serviceType}/${plugin.name}/kit-plugin.json`, {
                         dir: BaseDirectory.AppConfig,
                     });
                     let pluginInfo = JSON.parse(infoStr);

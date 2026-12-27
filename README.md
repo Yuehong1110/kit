@@ -16,7 +16,7 @@
 - 禁用了依赖原作者的更新检查与失效链接
 - 更换了名称、图标与设置页界面
 
-> 版本：`3.0.7-kit.2`　|　许可证：GPL-3.0　|　平台：Windows x64（源码保留跨平台结构）
+> 版本：`3.0.7-kit.3`　|　许可证：GPL-3.0　|　平台：Windows x64（源码保留跨平台结构）
 
 ## 文档
 
@@ -26,7 +26,7 @@
 ## 主要功能
 
 - 划词翻译、输入翻译、截图 OCR、全局快捷键、剪贴板监听、历史记录
-- 翻译：内置 Google、Cambridge、DeepL、百度、阿里、腾讯云、OpenAI、Gemini、ChatGLM、Ollama 等服务；支持 `.potext` 插件（如火山翻译免 Key 插件、ECDICT 离线词典插件）
+- 翻译：内置 Google、Cambridge、DeepL、百度、阿里、腾讯云、OpenAI、Gemini、ChatGLM、Ollama 等服务；支持自有插件格式 **`.kitext`**（火山翻译免 Key 插件、ECDICT 离线词典插件；详见 [docs/plugin-format.md](docs/plugin-format.md)）
 - OCR：Windows 系统 OCR、Tesseract，以及 Rapid OCR 等插件
 - TTS：内置 `edge_tts`（免 Key，支持中/英/日/韩等多语言）
 - AI 润色：内置 `ai_polish` 服务，自定义 API Key 与模型，支持多家主流 AI 提供商

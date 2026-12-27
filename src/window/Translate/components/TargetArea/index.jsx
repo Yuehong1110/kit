@@ -329,7 +329,7 @@ export default function TargetArea(props) {
     // refresh tts config
     useEffect(() => {
         if (ttsServiceList && getServiceSouceType(ttsServiceList[0]) === ServiceSourceType.PLUGIN) {
-            readTextFile(`plugins/tts/${getServiceName(ttsServiceList[0])}/info.json`, {
+            readTextFile(`plugins/tts/${getServiceName(ttsServiceList[0])}/kit-plugin.json`, {
                 dir: BaseDirectory.AppConfig,
             }).then((infoStr) => {
                 setTtsPluginInfo(JSON.parse(infoStr));

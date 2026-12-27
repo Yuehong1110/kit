@@ -167,12 +167,17 @@ pub fn install_plugin(path_list: Vec<String>) -> Result<i32, Error> {
     let mut success_count = 0;
 
     for path in path_list {
-        if !path.ends_with("potext") {
+        if !path.ends_with(".kitext") {
+            if path.ends_with(".potext") {
+                return Err(Error::Error(
+                    "旧版 .potext 插件格式已停用，请使用 .kitext（清单文件 kit-plugin.json）".into(),
+                ));
+            }
             continue;
         }
         let path = std::path::Path::new(&path);
         let file_name = path.file_name().unwrap().to_str().unwrap();
-        let file_name = file_name.replace(".potext", "");
+        let file_name = file_name.replace(".kitext", "");
         if !file_name.starts_with("plugin") {
             return Err(Error::Error(
                 "Invalid Plugin: file name must start with plugin".into(),
@@ -182,16 +187,45 @@ pub fn install_plugin(path_list: Vec<String>) -> Result<i32, Error> {
         let mut zip = zip::ZipArchive::new(std::fs::File::open(path)?)?;
         #[allow(unused_mut)]
         let mut plugin_type: String;
-        if let Ok(mut info) = zip.by_name("info.json") {
+        if let Ok(mut info) = zip.by_name("kit-plugin.json") {
             let mut content = String::new();
             info.read_to_string(&mut content)?;
             let json: serde_json::Value = serde_json::from_str(&content)?;
+            let spec_version = json["specVersion"].as_u64().unwrap_or(0);
+            if spec_version != 2 {
+                return Err(Error::Error(
+                    "Invalid Plugin: kit-plugin.json specVersion must be 2".into(),
+                ));
+            }
+            let id = json["id"]
+                .as_str()
+                .ok_or(Error::Error("can't find id in kit-plugin.json".into()))?;
+            if id != file_name {
+                return Err(Error::Error(
+                    "Invalid Plugin: file name must match id in kit-plugin.json".into(),
+                ));
+            }
             plugin_type = json["plugin_type"]
                 .as_str()
-                .ok_or(Error::Error("can't find plugin type in info.json".into()))?
+                .ok_or(Error::Error("can't find plugin_type in kit-plugin.json".into()))?
                 .to_string();
+            if !matches!(
+                plugin_type.as_str(),
+                "translate" | "recognize" | "tts" | "collection"
+            ) {
+                return Err(Error::Error(
+                    "Invalid Plugin: unsupported plugin_type in kit-plugin.json".into(),
+                ));
+            }
+            if json["display"].as_str().map_or(true, |s| s.is_empty()) {
+                return Err(Error::Error(
+                    "Invalid Plugin: missing display in kit-plugin.json".into(),
+                ));
+            }
         } else {
-            return Err(Error::Error("Invalid Plugin: miss info.json".into()));
+            return Err(Error::Error(
+                "Invalid Plugin: miss kit-plugin.json".into(),
+            ));
         }
         if zip.by_name("main.js").is_err() {
             return Err(Error::Error("Invalid Plugin: miss main.js".into()));

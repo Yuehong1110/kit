@@ -62,7 +62,7 @@ export default function Recognize() {
         if (await exists(`plugins/recognize`, { dir: BaseDirectory.AppConfig })) {
             const plugins = await readDir(`plugins/recognize`, { dir: BaseDirectory.AppConfig });
             for (const plugin of plugins) {
-                const infoStr = await readTextFile(`plugins/recognize/${plugin.name}/info.json`, {
+                const infoStr = await readTextFile(`plugins/recognize/${plugin.name}/kit-plugin.json`, {
                     dir: BaseDirectory.AppConfig,
                 });
                 let pluginInfo = JSON.parse(infoStr);

@@ -1,7 +1,7 @@
 # kit 相对原版 Pot 的全部改动
 
 本文档记录 **kit**（个人自维护版）基于 [pot-app/pot-desktop](https://github.com/pot-app/pot-desktop) 所做的全部修改。
-上游仓库已归档，最后一个版本为 `3.0.7`（2025-05），本项目基于其 `master` 分支提交 `594d32e` 修改，当前版本 `3.0.7-kit.2`。
+上游仓库已归档，最后一个版本为 `3.0.7`（2025-05），本项目基于其 `master` 分支提交 `594d32e` 修改，当前版本 `3.0.7-kit.3`。
 
 - 许可证：**GPL-3.0**（沿用上游，见 `LICENSE`）
 - 应用标识（bundle identifier）：仍为 `com.pot-app.desktop`，兼容已有配置、历史记录和本地插件
@@ -14,7 +14,7 @@
 | 项目 | 原版 | kit |
 |---|---|---|
 | 应用名 / 可执行文件 | Pot / `pot.exe` | kit / `kit.exe` |
-| 版本号 | `3.0.7` | `3.0.7-kit.2` |
+| 版本号 | `3.0.7` | `3.0.7-kit.3` |
 | 窗口标题（`index.html`、`daemon.html`） | Pot | kit |
 | 托盘悬停提示 | `pot {version}` | `kit {version}` |
 | 图标 | 原版渐变「文/A」图标 | 白猫拿着「A⇄文」气泡的新图标（`.ico` / `.icns` / PNG / StoreLogo） |
@@ -91,6 +91,24 @@ Copy-Item src-tauri/icons/icon.png public/icon.png
 
 ---
 
+## 3.6 自有插件格式 `.kitext`（替换 `.potext` / `info.json`）
+
+原版 Pot 的 `.potext` 和 `info.json` 已完全停用，改成 kit 自己的插件格式：
+
+- 扩展名：**`.kitext`**（ZIP 包）；安装插件对话框只筛选 `.kitext`。
+- 清单文件：**`kit-plugin.json`**（替代 `info.json`），要求 `specVersion: 2`，并校验：
+  - `id` 存在且与压缩包文件名（去掉 `.kitext`）一致、以 `plugin` 开头
+  - `plugin_type` 只能是 `translate` / `recognize` / `tts` / `collection`
+  - `display` 非空；包内必须有 `main.js`
+- Rust `install_plugin`（`src-tauri/src/cmd.rs`）遇到旧 `.potext` 会直接返回错误「旧版 .potext 插件格式已停用，请使用 .kitext（清单文件 kit-plugin.json）」。
+- 前端读取插件元信息的位置全部由 `info.json` 改为 `kit-plugin.json`（服务设置/翻译窗口/识别窗口/历史记录等）。
+- 本机已安装的 4 个插件（火山翻译、ECDICT 词典、Rapid OCR、OpenAI TTS）已迁移为 `kit-plugin.json` 并校验通过。
+- 新增文档与工具：`docs/plugin-format.md`、`docs/kit-plugin.schema.json`、`tools/kit-plugin.py`（`validate` / `pack` / `unpack`）。
+
+> 说明：插件格式名、包扩展名和清单文件都是 kit 自己的；部分社区插件 ID（如 `plugin.com.pot-app.ecdict`）为兼容配置实例键仍保留原有字符串，但不再使用 `.potext` 文件格式。`kit-plugin.json` 的 `permissions` 字段已预留，沙箱/签名尚未强制生效，只安装可信来源插件。
+
+---
+
 ## 4. 配置自动迁移（老用户无需手动重配）
 
 `src-tauri/src/config.rs` 的 `check_service_available()` 在启动时：
@@ -125,7 +143,7 @@ translate_detect_engine = local
 ## 6. 构建与依赖改动
 
 - `src-tauri/tauri.conf.json`：`beforeDevCommand` / `beforeBuildCommand` 由 `pnpm` 改为 `npm run`，Windows 未全局安装 pnpm 也能构建。
-- `package.json`：`name = "kit"`，`version = "3.0.7-kit.2"`，移除 `updater` / `updater:fixRuntime` 脚本。
+- `package.json`：`name = "kit"`，`version = "3.0.7-kit.3"`，移除 `updater` / `updater:fixRuntime` 脚本。
 - `src-tauri/Cargo.toml`：
   - `name = "kit"`，`version = "3.0.7"`，更新 description
   - 移除 `tauri` 的 `updater` feature
@@ -186,6 +204,7 @@ npx tauri build                  # 生成 exe 与安装包到 src-tauri/target/r
 - `src/services/tts/edge_tts/`（`index.jsx`、`Config.jsx`、`info.ts`）
 - `src/services/translate/ai_polish/`（`index.jsx`、`Config.jsx`、`info.ts`、`providers.js`）
 - `public/logo/tts.svg`、`public/logo/ai_polish.svg`
+- `docs/plugin-format.md`、`docs/kit-plugin.schema.json`、`tools/kit-plugin.py`（`.kitext` 插件格式与打包校验工具）
 - `.github/workflows/build.yml`
 - `icon-source.png`（1024×1024 图标源文件）
 - `CHANGES.md`、`README.md`（kit 版说明）
@@ -221,6 +240,7 @@ npx tauri build                  # 生成 exe 与安装包到 src-tauri/target/r
 - **AI 文本润色**：需要使用者自行提供对应提供商的 API Key；不同提供商模型名称可能随官方更新变化，可在服务设置中直接修改模型名。
 - **AI 翻译**：本次未新增；上游已内置的 OpenAI / Gemini / ChatGLM / Ollama 等服务仍保留，配置 Key 或本地模型后可用于翻译。
 - **Tatoeba**：已从本机插件目录移除；源码中未内置该插件，因此仓库不再包含它。
+- **旧插件格式**：`.potext` 与 `info.json` 不再被接受；已有插件需转换为 `.kitext` + `kit-plugin.json`（可用 `tools/kit-plugin.py pack` 打包）。
 - **旧版 pot.exe**：本机仍保留在 `D:\Program Files\pot\`，但快捷方式和开机自启已指向 `D:\Program Files\kit\kit.exe`，请勿同时启动旧版（旧版会改写新配置）。
 - **性能优化范围**：已做按窗口懒加载、语种模型裁剪与延迟初始化、自动代理探测；Tauri v2 升级与接口 fallback 尚未实施。
 

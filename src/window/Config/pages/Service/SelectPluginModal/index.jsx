@@ -104,8 +104,8 @@ export default function SelectPluginModal(props) {
                                             directory: false,
                                             filters: [
                                                 {
-                                                    name: '*.potext',
-                                                    extensions: ['potext'],
+                                                    name: '*.kitext',
+                                                    extensions: ['kitext'],
                                                 },
                                             ],
                                         });

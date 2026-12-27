@@ -48,6 +48,21 @@ jobs:
       - name: Build Tauri app (NSIS installer + exe)
         run: pnpm tauri build --bundles nsis
 
+      - name: Package portable zip (exe + bundled plugins)
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $dir = "kit-$version-windows-x64"
+          if (Test-Path $dir) { Remove-Item $dir -Recurse -Force }
+          New-Item -ItemType Directory -Force -Path "$dir/plugins" | Out-Null
+          Copy-Item "src-tauri/target/release/kit.exe" "$dir/"
+          Copy-Item "packaging/README-FIRST.txt" "$dir/"
+          Copy-Item "packaging/install-plugins.ps1" "$dir/"
+          Copy-Item "packaging/install-plugins.bat" "$dir/"
+          Copy-Item "LICENSE" "$dir/"
+          Copy-Item "plugins/*.kitext" "$dir/plugins/"
+          Compress-Archive -Path $dir -DestinationPath "kit-$version-windows-x64.zip" -Force
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -56,6 +71,7 @@ jobs:
           path: |
             src-tauri/target/release/kit.exe
             src-tauri/target/release/bundle/nsis/*.exe
+            kit-*-windows-x64.zip
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -66,3 +82,4 @@ jobs:
           files: |
             src-tauri/target/release/kit.exe
             src-tauri/target/release/bundle/nsis/*.exe
+            kit-*-windows-x64.zip

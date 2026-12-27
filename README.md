@@ -33,6 +33,16 @@
 - 生词本：Anki、欧陆词典
 - 备份：本地、WebDAV
 
+## 下载与分享
+
+GitHub Releases 每个版本提供：
+
+- `kit-<版本>-windows-x64.zip`：推荐给朋友的便携包，包含 `kit.exe`、使用说明、一键安装插件脚本及免 Key 火山翻译插件（`plugins/` 里）
+- `kit.exe`：单文件便携版
+- `kit_<版本>_x64-setup.exe`：NSIS 安装包
+
+> 大体积离线插件 ECDICT（约 216MB 压缩包 / 800MB 数据）与 Rapid OCR（约 70MB）不适合放进 Git 仓库和 GitHub 便携包；需要时可单独获取对应 `.kitext` 放入 `plugins/` 文件夹，再运行 `install-plugins.bat` 安装。
+
 ## 构建
 
 环境要求：Node.js 20/22、Rust（MSVC 工具链）、Visual Studio C++ 生成工具、WebView2。

@@ -206,6 +206,16 @@ npx tauri build                  # 生成 exe 与安装包到 src-tauri/target/r
 
 ---
 
+## 6.6 便携包与插件分发（0.1.0）
+
+- 新增 `plugins/` 目录：随仓库/Release 分发免 Key 火山翻译插件与 OpenAI TTS 插件（`.kitext`，共几 KB）。
+- 新增 `packaging/`：`README-FIRST.txt` 使用说明、`install-plugins.ps1` / `.bat` 一键安装 `plugins/*.kitext` 到 `%APPDATA%\com.pot-app.desktop\plugins`。
+- GitHub Actions 新增「Package portable zip」步骤：自动把 `kit.exe` + 说明 + 安装脚本 + `plugins/*.kitext` 打成 `kit-<version>-windows-x64.zip`，随 GitHub Release 发布。
+- 大体积离线插件 ECDICT（约 216MB 压缩包）与 Rapid OCR（约 70MB）不放入 Git 仓库或 Release 便携包；需要时单独获取 `.kitext` 后放入 `plugins/` 安装。
+- 本地另生成含全部四个插件（加 ECDICT、Rapid OCR）的完整分享 zip：`D:\opencode_file\kit-package\dist\kit-0.1.0-windows-x64-full.zip`（约 303MB）与精简版 `kit-0.1.0-windows-x64-lite.zip`（约 20.5MB）。
+
+---
+
 ## 7. 文件变更清单
 
 ### 新增

@@ -5,9 +5,51 @@ import { DEFAULT_PROVIDER, PROVIDERS } from './providers';
 const SYSTEM_PROMPT =
     'You are a professional text editor and writing assistant. Polish the following text to improve its grammar, clarity, fluency and naturalness, while preserving the original meaning, tone and language. Do not translate it into another language. Reply with ONLY the polished text, without explanations, comments, quotation marks or markdown code fences.';
 
-function buildSystemPrompt(instruction) {
+const LANGUAGE_NAMES = {
+    zh_cn: 'Simplified Chinese (简体中文)',
+    zh_tw: 'Traditional Chinese (繁體中文)',
+    yue: 'Cantonese (粵語)',
+    en: 'English',
+    ja: 'Japanese (日本語)',
+    ko: 'Korean (한국어)',
+    fr: 'French (Français)',
+    es: 'Spanish (Español)',
+    ru: 'Russian (Русский)',
+    de: 'German (Deutsch)',
+    it: 'Italian (Italiano)',
+    tr: 'Turkish (Türkçe)',
+    pt_pt: 'Portuguese (Português)',
+    pt_br: 'Brazilian Portuguese (Português do Brasil)',
+    vi: 'Vietnamese (Tiếng Việt)',
+    id: 'Indonesian (Bahasa Indonesia)',
+    th: 'Thai (ไทย)',
+    ms: 'Malay (Bahasa Melayu)',
+    ar: 'Arabic (العربية)',
+    hi: 'Hindi (हिन्दी)',
+    mn_cy: 'Mongolian (Монгол)',
+    km: 'Khmer (ខ្មែរ)',
+    nb_no: 'Norwegian Bokmål',
+    nn_no: 'Norwegian Nynorsk',
+    fa: 'Persian (فارسی)',
+    sv: 'Swedish (Svenska)',
+    pl: 'Polish (Polski)',
+    nl: 'Dutch (Nederlands)',
+    uk: 'Ukrainian (Українська)',
+    he: 'Hebrew (עברית)',
+};
+
+function buildSystemPrompt(instruction, from, to) {
     const extra = (instruction || '').trim();
-    return extra ? `${SYSTEM_PROMPT}\nAdditional requirement from the user: ${extra}` : SYSTEM_PROMPT;
+    const extraLine = extra ? `\nAdditional requirement from the user: ${extra}` : '';
+    const toName = LANGUAGE_NAMES[to];
+    // 目标语言未指定、或源语言与目标语言明确相同：只润色，不翻译
+    if (!toName || to === 'auto' || (from && from !== 'auto' && from === to)) {
+        return SYSTEM_PROMPT + extraLine;
+    }
+    return (
+        `You are a professional translator and editor. Translate the user's text into ${toName}, then polish the translation so that it reads naturally, fluently, accurately and idiomatically in ${toName}. Preserve the original meaning and tone. Reply with ONLY the final translated and polished text in ${toName}, without explanations, comments, quotation marks or markdown code fences.` +
+        extraLine
+    );
 }
 
 function cleanOutput(text) {
@@ -116,7 +158,7 @@ async function requestGemini(endpoint, apiKey, model, system, text) {
         .join('');
 }
 
-export async function translate(text, _from, _to, options) {
+export async function translate(text, from, to, options) {
     const { config = {} } = options || {};
     const provider = config.provider || DEFAULT_PROVIDER;
     const preset = PROVIDERS[provider] || PROVIDERS.custom;
@@ -141,7 +183,7 @@ export async function translate(text, _from, _to, options) {
         throw `请先在服务设置中填写 ${preset.label} 的 API Key`;
     }
 
-    const system = buildSystemPrompt(config.instruction);
+    const system = buildSystemPrompt(config.instruction, from, to);
     let raw;
     if (preset.protocol === 'gemini') {
         raw = await requestGemini(endpoint, apiKey, model, system, text);

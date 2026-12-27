@@ -216,7 +216,7 @@
             "ai": {
                 "label": "AI Text Polish",
                 "title": "AI Text Polish",
-                "desc": "Polish the input text with your own AI API key (no translation, language unchanged). Once enabled, select \"AI Text Polish\" in the translate window.",
+                "desc": "Translate into the target language selected in the translate window, then polish the translation with your own AI API key (e.g. Chinese input with English target -> polished English output; if source and target are the same language, it only polishes). Once enabled, select \"AI Text Polish\" in the translate window.",
                 "enabled": "Enabled",
                 "disabled": "Disabled",
                 "test": "Test Connection",
@@ -381,7 +381,7 @@
                     "endpoint": "API Endpoint",
                     "instruction": "Extra polishing instructions (optional)",
                     "instruction_placeholder": "e.g. more formal, more concise, keep technical terms...",
-                    "tip": "Note: this service polishes the input text without translating it or changing its language, using your own API key. Select this service in the translate window and enter your text.",
+                    "tip": "Note: this service translates the input into the target language selected in the translate window and polishes it, using your own API key. Select your target language and this service in the translate window to see the polished translation.",
                     "no_key_required": "Local service, no API key needed"
                 }
             },

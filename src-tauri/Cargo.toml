@@ -1,6 +1,6 @@
 [package]
 name = "kit"
-version = "3.0.7"
+version = "0.1.0"
 description = "kit - a personal fork of pot-desktop"
 authors = ["pot-app"]
 license = "GPL-3.0-only"

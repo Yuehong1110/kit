@@ -6,6 +6,8 @@ import React from 'react';
 
 import { appVersion } from '../../../../utils/env';
 
+const GITHUB_URL = 'https://github.com/Yuehong1110/kit';
+
 export default function About() {
     const { t } = useTranslation();
 
@@ -45,7 +47,28 @@ export default function About() {
                         >
                             {t('config.about.view_config')}
                         </Button>
+                        <Button
+                            variant='light'
+                            className='my-[5px]'
+                            size='sm'
+                            onPress={() => {
+                                open(GITHUB_URL);
+                            }}
+                        >
+                            {t('config.about.github')}
+                        </Button>
                     </div>
+                    <p className='text-center text-xs text-default-500 mt-2'>
+                        <button
+                            type='button'
+                            className='hover:underline cursor-pointer'
+                            onClick={() => {
+                                open(GITHUB_URL);
+                            }}
+                        >
+                            {GITHUB_URL}
+                        </button>
+                    </p>
                     <Divider />
                 </div>
             </div>

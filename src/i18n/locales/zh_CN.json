@@ -212,6 +212,21 @@
                 "qq_group": "QQ 群",
                 "telegram": "Telegram",
                 "discussion": "Github 讨论"
+            },
+            "ai": {
+                "label": "AI 文本润色",
+                "title": "AI 文本润色",
+                "desc": "用自己的 API Key 调用 AI 对输入文本进行润色（不翻译、不改变原语言）。配置并启用后，在翻译窗口勾选「AI 文本润色」即可使用。",
+                "enabled": "已启用",
+                "disabled": "未启用",
+                "test": "测试连接",
+                "test_ok": "连接成功：",
+                "save_enable": "保存并启用",
+                "save_changes": "保存修改",
+                "save_ok": "已保存并启用 AI 文本润色",
+                "disable": "停用",
+                "disabled_ok": "已停用 AI 文本润色",
+                "sample": "这是一段需要润色的文字，请让它更通顺自然。"
             }
         },
         "updater": {

@@ -212,6 +212,21 @@
                 "qq_group": "QQ Group",
                 "telegram": "Telegram",
                 "discussion": "Github Discussion"
+            },
+            "ai": {
+                "label": "AI Text Polish",
+                "title": "AI Text Polish",
+                "desc": "Polish the input text with your own AI API key (no translation, language unchanged). Once enabled, select \"AI Text Polish\" in the translate window.",
+                "enabled": "Enabled",
+                "disabled": "Disabled",
+                "test": "Test Connection",
+                "test_ok": "Connection OK: ",
+                "save_enable": "Save & Enable",
+                "save_changes": "Save Changes",
+                "save_ok": "Saved and enabled AI Text Polish",
+                "disable": "Disable",
+                "disabled_ok": "AI Text Polish disabled",
+                "sample": "This is a smple sentence that needs to be polished."
             }
         },
         "updater": {

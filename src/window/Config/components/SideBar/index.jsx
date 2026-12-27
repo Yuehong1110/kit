@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { PiTextboxFill } from 'react-icons/pi';
 import { MdKeyboardAlt } from 'react-icons/md';
 import { MdExtension } from 'react-icons/md';
+import { TbSparkles } from 'react-icons/tb';
 import { AiFillCloud } from 'react-icons/ai';
 import { FaHistory } from 'react-icons/fa';
 import { Button } from '@nextui-org/react';
@@ -45,6 +46,18 @@ export default function SideBar() {
                 startContent={<PiTranslateFill className='text-[24px]' />}
             >
                 <div className='w-full'>{t('config.translate.label')}</div>
+            </Button>
+            <Button
+                fullWidth
+                size='lg'
+                variant={setStyle('/ai')}
+                className='mb-[5px]'
+                onPress={() => {
+                    navigate('/ai');
+                }}
+                startContent={<TbSparkles className='text-[24px]' />}
+            >
+                <div className='w-full'>{t('config.ai.label')}</div>
             </Button>
             <Button
                 fullWidth

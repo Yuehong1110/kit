@@ -58,7 +58,6 @@ async function requestOpenAI(endpoint, apiKey, model, system, text) {
                 { role: 'system', content: system },
                 { role: 'user', content: text },
             ],
-            temperature: 0.3,
             stream: false,
         }),
     });
@@ -87,7 +86,7 @@ async function requestGemini(endpoint, apiKey, model, system, text) {
         body: Body.json({
             systemInstruction: { parts: [{ text: system }] },
             contents: [{ role: 'user', parts: [{ text }] }],
-            generationConfig: { temperature: 0.3, maxOutputTokens: 2048 },
+            generationConfig: { maxOutputTokens: 2048 },
         }),
     });
     if (!res.ok) {

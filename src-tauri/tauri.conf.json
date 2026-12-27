@@ -8,7 +8,7 @@
   },
   "package": {
     "productName": "kit",
-    "version": "3.0.7-kit.9"
+    "version": "3.0.7-kit.10"
   },
   "tauri": {
     "allowlist": {

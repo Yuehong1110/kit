@@ -1,7 +1,7 @@
 # kit 相对原版 Pot 的全部改动
 
 本文档记录 **kit**（个人自维护版）基于 [pot-app/pot-desktop](https://github.com/pot-app/pot-desktop) 所做的全部修改。
-上游仓库已归档，最后一个版本为 `3.0.7`（2025-05），本项目基于其 `master` 分支提交 `594d32e` 修改，当前版本 `3.0.7-kit.7`。
+上游仓库已归档，最后一个版本为 `3.0.7`（2025-05），本项目基于其 `master` 分支提交 `594d32e` 修改，当前版本 `3.0.7-kit.8`。
 
 - 许可证：**GPL-3.0**（沿用上游，见 `LICENSE`）
 - 应用标识（bundle identifier）：仍为 `com.pot-app.desktop`，兼容已有配置、历史记录和本地插件
@@ -14,7 +14,7 @@
 | 项目 | 原版 | kit |
 |---|---|---|
 | 应用名 / 可执行文件 | Pot / `pot.exe` | kit / `kit.exe` |
-| 版本号 | `3.0.7` | `3.0.7-kit.7` |
+| 版本号 | `3.0.7` | `3.0.7-kit.8` |
 | 窗口标题（`index.html`、`daemon.html`） | Pot | kit |
 | 托盘悬停提示 | `pot {version}` | `kit {version}` |
 | 图标 | 原版渐变「文/A」图标 | 白猫拿着「A⇄文」气泡的新图标（`.ico` / `.icns` / PNG / StoreLogo） |
@@ -149,7 +149,7 @@ translate_detect_engine = local
 ## 6. 构建与依赖改动
 
 - `src-tauri/tauri.conf.json`：`beforeDevCommand` / `beforeBuildCommand` 由 `pnpm` 改为 `npm run`，Windows 未全局安装 pnpm 也能构建。
-- `package.json`：`name = "kit"`，`version = "3.0.7-kit.7"`，移除 `updater` / `updater:fixRuntime` 脚本。
+- `package.json`：`name = "kit"`，`version = "3.0.7-kit.8"`，移除 `updater` / `updater:fixRuntime` 脚本。
 - `src-tauri/Cargo.toml`：
   - `name = "kit"`，`version = "3.0.7"`，更新 description
   - 移除 `tauri` 的 `updater` feature

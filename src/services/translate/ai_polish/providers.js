@@ -75,7 +75,7 @@ export const PROVIDERS = {
         label: '月之暗面 Kimi（开放平台）',
         protocol: 'openai',
         endpoint: 'https://api.moonshot.cn/v1/chat/completions',
-        model: 'moonshot-v1-8k',
+        model: 'kimi-k3',
         needsKey: true,
     },
     openrouter: {
